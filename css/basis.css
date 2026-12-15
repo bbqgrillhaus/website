@@ -149,28 +149,17 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 @media (min-width: 62rem) { .warum-raster { grid-template-columns: 5fr 7fr; gap: 5rem; align-items: start; } }
 .feuer { position: absolute; inset: auto 0 0; z-index: -1; width: 100%; height: clamp(19rem, 38vw, 36rem); object-fit: cover; object-position: 50% 62%; -webkit-mask-image: linear-gradient(to top, transparent, #000 30%, #000 50%, transparent); mask-image: linear-gradient(to top, transparent, #000 30%, #000 50%, transparent); }
 
-/* Spezialitaeten: Tellerkarten */
+/* Spezialitaeten */
 .spezialitaeten { padding-top: 0; }
 .frische { display: inline-flex; align-items: center; gap: .5rem; margin-top: 1.25rem; padding: .375rem .875rem; border-radius: 999px; background: var(--asche); color: var(--accent2-color); font-size: .9375rem; font-weight: 600; }
-.gerichte { display: grid; gap: 1rem; margin-top: 3rem; }
-.gericht { display: flex; flex-direction: column; padding: .5rem; border-radius: var(--radius-gross); background: var(--asche); }
-.gericht-bild { overflow: hidden; border-radius: var(--radius-innen); background: var(--teller); }
-.gericht img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: contain; transition: transform .7s var(--weich); }
-.gericht > div:last-child { padding: 1.25rem 1rem 1.25rem; }
-.gericht h3 { font: 800 clamp(2rem, 3vw, 2.375rem)/1 var(--schrift-titel); }
-.gericht p { margin-top: .625rem; color: var(--text-leise); max-width: 30rem; }
-.schild { display: inline-block; margin-bottom: .75rem; padding: .1875rem .75rem; border-radius: 999px; font-size: .8125rem; font-weight: 700; color: var(--text-dunkel); }
-.schild-gruen { background: var(--accent3-color); }
-.schild-glut { background: var(--accent-color); }
-.schild-orange { background: var(--accent2-color); }
-.schild-rot { background: var(--primary-color); color: #fff; }
-@media (hover: hover) { .gericht:hover img { transform: scale(1.04); } }
-@media (min-width: 48rem) {
-  .gerichte { grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
-  .gericht-gross { grid-column: 1 / -1; display: grid; grid-template-columns: 7fr 5fr; align-items: center; }
-  .gericht-gross > div:last-child { padding: 2rem clamp(1.5rem, 4vw, 3.5rem); }
-  .gericht-gross h3 { font-size: clamp(3rem, 6vw, 5rem); }
-  .gericht-gross p { font-size: 1.1875rem; }
+.speisekarte { display: flex; justify-content: center; margin-top: 1.5rem; padding: clamp(2rem, 5vw, 3.5rem) 1rem; }
+/* A4-Rahmen, etwas hoeher als eine Seite: der Anfang der naechsten Seite zeigt, dass man im Rahmen scrollen kann */
+.speisekarte-rahmen { display: grid; gap: 6px; width: min(100%, 26rem); aspect-ratio: 1100 / 1660; overflow-y: auto; border-radius: 14px; background: var(--kohle-tief); scroll-snap-type: y proximity; scrollbar-width: thin; scrollbar-color: var(--accent2-color) transparent; box-shadow: 0 0 0 3px rgb(255 152 0 / .6), 0 0 22px 3px rgb(255 152 0 / .55), 0 0 70px 14px rgb(255 87 34 / .3); }
+.speisekarte-rahmen:focus-visible { outline: 3px solid var(--text); outline-offset: 6px; }
+.speisekarte-rahmen img { width: 100%; height: auto; scroll-snap-align: start; }
+@media (max-width: 47.99rem) {
+  .speisekarte { margin-top: 1rem; padding-block: 1.75rem; }
+  .speisekarte-rahmen { width: min(100%, 20rem); border-radius: 10px; box-shadow: 0 0 0 2px rgb(255 152 0 / .6), 0 0 14px 2px rgb(255 152 0 / .55), 0 0 40px 8px rgb(255 87 34 / .3); }
 }
 
 /* Galerie: runde Teller */
@@ -312,13 +301,6 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .feuer { height: 13rem; }
 
   .frische { margin-top: 1rem; font-size: .875rem; }
-  .gerichte { gap: .75rem; margin-top: 1.75rem; }
-  .gericht { padding: .375rem; }
-  .gericht img { aspect-ratio: 2 / 1; }
-  .gericht > div:last-child { padding: .875rem .75rem 1rem; }
-  .gericht h3 { font-size: 1.625rem; }
-  .gericht p { margin-top: .375rem; font-size: .9375rem; }
-  .schild { margin-bottom: .5rem; }
 
   .teller { max-width: 19rem; gap: .875rem; margin-top: 1.75rem; }
 
@@ -367,12 +349,6 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .vorspann, .einstieg-text > p { font-size: 1.0625rem; }
   .knopf { min-height: 3rem; padding-inline: 1.5rem; }
 
-  .gerichte { margin-top: 2.25rem; gap: 1.25rem; }
-  .gericht img { aspect-ratio: 16 / 9; }
-  .gericht h3 { font-size: clamp(1.75rem, 2.5vw, 2.125rem); }
-  .gericht-gross { grid-template-columns: 1fr 1fr; }
-  .gericht-gross h3 { font-size: clamp(2.5rem, 4vw, 3.5rem); }
-  .gericht-gross p { font-size: 1.0625rem; }
 
   .teller { max-width: 50rem; gap: clamp(1.75rem, 3.5vw, 3rem); }
 
