@@ -1,0 +1,31 @@
+/*!
+ * Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com
+ * License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License)
+ * Copyright 2024 Fonticons, Inc.
+ */
+/* Auf die verwendeten Icons verkleinert. Neue Icons brauchen die vollstaendigen Schriften von fontawesome.com. */
+@font-face { font-family: "Font Awesome 6 Free"; font-weight: 900; font-display: block; src: url(../webfonts/fa-solid-900.woff2) format("woff2"); }
+@font-face { font-family: "Font Awesome 6 Brands"; font-weight: 400; font-display: block; src: url(../webfonts/fa-brands-400.woff2) format("woff2"); }
+.fas, .fab { display: inline-block; font-family: "Font Awesome 6 Free"; font-style: normal; font-weight: 900; line-height: 1; -webkit-font-smoothing: antialiased; }
+.fab { font-family: "Font Awesome 6 Brands"; font-weight: 400; }
+.fa-envelope::before { content: "\f0e0"; }
+.fa-phone::before { content: "\f095"; }
+.fa-chevron-down::before { content: "\f078"; }
+.fa-utensils::before { content: "\f2e7"; }
+.fa-motorcycle::before { content: "\f21c"; }
+.fa-bolt::before { content: "\f0e7"; }
+.fa-bars::before { content: "\f0c9"; }
+.fa-xmark::before { content: "\f00d"; }
+.fa-cookie-bite::before { content: "\f564"; }
+.fa-gear::before { content: "\f013"; }
+.fa-certificate::before { content: "\f0a3"; }
+.fa-fire::before { content: "\f06d"; }
+.fa-book-open::before { content: "\f518"; }
+.fa-fire-flame-curved::before { content: "\f7e4"; }
+.fa-bowl-food::before { content: "\e4c6"; }
+.fa-heart::before { content: "\f004"; }
+.fa-map-marker-alt::before { content: "\f3c5"; }
+.fa-clock::before { content: "\f017"; }
+.fa-arrow-right::before { content: "\f061"; }
+.fa-instagram::before { content: "\f16d"; }
+.fa-tiktok::before { content: "\e07b"; }
