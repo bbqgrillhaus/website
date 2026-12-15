@@ -370,3 +370,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .teller li { box-shadow: 0 0 0 2px rgb(255 152 0 / .6), 0 0 14px 2px rgb(255 152 0 / .55), 0 0 40px 8px rgb(255 87 34 / .3); }
   .bewertung-zahl { font-size: 1.875rem; }
 }
+
+/* Ocakbasi-Zeile im Einstieg */
+.einstieg .ocakbasi { margin-top: 1rem; color: var(--accent2-color); font-size: 1.125rem; font-weight: 700; }
+@media (max-width: 47.99rem) { .einstieg .ocakbasi { margin-top: .75rem; font-size: 1rem; } }
