@@ -280,3 +280,117 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   *, ::before, ::after { animation: none !important; transition: none !important; }
 }
 @media print { .js .zeigen { opacity: 1; transform: none; } }
+
+/* Handy: kompakter, damit mehr auf einen Bildschirm passt. Gilt nur unter 768 px, Tablet und Desktop bleiben unberuehrt. */
+@media (max-width: 47.99rem) {
+  :root { --abstand: 3.25rem; --kopf-hoehe: 3.75rem; --radius-gross: 22px; }
+  body { font-size: 1rem; line-height: 1.55; }
+  h1 { font-size: 2.5rem; }
+  h2 { font-size: 2.125rem; }
+  h3 { font-size: 1.0625rem; }
+  .rahmen { width: calc(100% - 2rem); }
+  .vorspann { margin-top: .75rem; font-size: 1rem; }
+  .knopf { min-height: 2.875rem; padding: .5rem 1.25rem; font-size: .9375rem; }
+  .marke { font-size: 1.375rem; gap: .5rem; }
+  .marke img { height: 2.5rem; }
+  .nav-schmal > a { font-size: 2.125rem; }
+
+  .einstieg { min-height: 85svh; }
+  .einstieg-text { padding-block: calc(var(--kopf-hoehe) + 1.5rem) 2rem; }
+  .einstieg-text > p { margin-top: 1rem; font-size: 1rem; }
+  .merkmale { gap: .375rem; margin-bottom: 1.25rem; }
+  .merkmale span { padding: .25rem .625rem; font-size: .8125rem; }
+  .knoepfe { gap: .5rem; margin-top: 1.5rem; }
+  .knoepfe .knopf { width: auto; flex: 1 1 auto; }
+  .einstieg .hinweis { font-size: .875rem; }
+
+  .warum { padding-bottom: calc(var(--abstand) + 9rem); }
+  .warum-raster { gap: 1.75rem; }
+  .gruende { gap: 1.25rem; }
+  .gruende li { grid-template-columns: 2.5rem 1fr; column-gap: .875rem; }
+  .gruende i { width: 2.5rem; height: 2.5rem; border-radius: 12px; font-size: 1.0625rem; }
+  .feuer { height: 13rem; }
+
+  .frische { margin-top: 1rem; font-size: .875rem; }
+  .gerichte { gap: .75rem; margin-top: 1.75rem; }
+  .gericht { padding: .375rem; }
+  .gericht img { aspect-ratio: 2 / 1; }
+  .gericht > div:last-child { padding: .875rem .75rem 1rem; }
+  .gericht h3 { font-size: 1.625rem; }
+  .gericht p { margin-top: .375rem; font-size: .9375rem; }
+  .schild { margin-bottom: .5rem; }
+
+  .teller { max-width: 19rem; gap: .875rem; margin-top: 1.75rem; }
+
+  .besuch, .ueber-uns .angaben { margin-top: 1.75rem; }
+  .besuch { gap: .75rem; }
+  .angaben { padding-inline: 1rem; }
+  .angaben > li { grid-template-columns: 2.25rem 1fr; column-gap: .75rem; padding-block: 1rem; }
+  .angaben i { width: 2.25rem; height: 2.25rem; border-radius: 10px; font-size: 1rem; }
+  .angaben h3 { font-size: .875rem; margin-bottom: .25rem; }
+  .gross-link { font-size: 1.625rem; }
+  .karte { min-height: 20rem; }
+
+  .legal h1 { margin-bottom: 1.5rem; }
+  .legal h2 { font-size: 1.5rem; margin: 2rem 0 .375rem; }
+
+  .fuss { padding-block: 2.5rem 1.5rem; }
+  .fuss .marke { font-size: 1.625rem; }
+  .fuss .marke img { height: 3.25rem; }
+  .fuss-raster { gap: 1.75rem; }
+  .fuss-ende { margin-top: 2rem; padding-top: 1rem; font-size: .875rem; }
+
+  #cookie-banner { padding: 1.25rem 1.125rem 1.125rem; }
+  #cookie-banner h2 { font-size: 1.625rem; }
+}
+
+/* Google-Bewertung an der Karte */
+.bewertung { display: flex; flex-wrap: wrap; align-items: center; gap: .375rem .75rem; padding: .625rem .875rem .875rem; border-radius: var(--radius-innen); transition: background-color .2s; }
+.bewertung:hover { background: var(--asche-hell); }
+.bewertung-zahl { font: 800 2.25rem/1 var(--schrift-titel); }
+.sterne, .sterne > span { display: block; height: 1.25rem; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%235c534a' d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z'/%3E%3C/svg%3E") 0 0 / 1.3rem 1.25rem repeat-x; }
+.sterne { position: relative; width: 6.5rem; }
+.sterne > span { position: absolute; inset: 0 auto 0 0; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ff9800' d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z'/%3E%3C/svg%3E"); }
+.bewertung-text { display: inline-flex; align-items: center; gap: .5rem; color: var(--text-leise); font-size: .9375rem; font-weight: 600; }
+.bewertung:hover .bewertung-text { color: var(--text); }
+
+/* Teller: oranger Neon-Schein */
+.teller li { box-shadow: 0 0 0 3px rgb(255 152 0 / .6), 0 0 22px 3px rgb(255 152 0 / .55), 0 0 70px 14px rgb(255 87 34 / .3); }
+
+/* Tablet, Laptop, Computer: etwas kleiner und ruhiger */
+@media (min-width: 48rem) {
+  :root { --abstand: clamp(4.5rem, 8vw, 7rem); }
+  body { font-size: 1rem; }
+  h1 { font-size: clamp(3rem, 6.25vw, 5.75rem); }
+  h2 { font-size: clamp(2.5rem, 4.5vw, 3.75rem); }
+  .rahmen { width: min(100% - 4rem, 70rem); }
+  .vorspann, .einstieg-text > p { font-size: 1.0625rem; }
+  .knopf { min-height: 3rem; padding-inline: 1.5rem; }
+
+  .gerichte { margin-top: 2.25rem; gap: 1.25rem; }
+  .gericht img { aspect-ratio: 16 / 9; }
+  .gericht h3 { font-size: clamp(1.75rem, 2.5vw, 2.125rem); }
+  .gericht-gross { grid-template-columns: 1fr 1fr; }
+  .gericht-gross h3 { font-size: clamp(2.5rem, 4vw, 3.5rem); }
+  .gericht-gross p { font-size: 1.0625rem; }
+
+  .teller { max-width: 50rem; gap: clamp(1.75rem, 3.5vw, 3rem); }
+
+  .besuch { gap: 2rem; margin-top: 2.5rem; }
+  .angaben { padding-inline: 1.5rem; }
+  .angaben > li { padding-block: 1.375rem; }
+  .angaben i { width: 2.5rem; height: 2.5rem; font-size: 1rem; }
+  .angaben > li { grid-template-columns: 2.5rem 1fr; }
+  .gross-link { font-size: 1.875rem; }
+  .karte { min-height: 22rem; }
+  .karte-knopf { margin-top: 2rem; }
+
+  .legal h2 { font-size: clamp(1.75rem, 3vw, 2.125rem); }
+  .fuss { padding-block: clamp(3.5rem, 6vw, 4.5rem) 2rem; }
+  .fuss .marke img { height: 3.75rem; }
+}
+@media (min-width: 62rem) { .besuch { gap: 3.5rem; align-items: start; } }
+@media (max-width: 47.99rem) {
+  .teller li { box-shadow: 0 0 0 2px rgb(255 152 0 / .6), 0 0 14px 2px rgb(255 152 0 / .55), 0 0 40px 8px rgb(255 87 34 / .3); }
+  .bewertung-zahl { font-size: 1.875rem; }
+}
