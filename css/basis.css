@@ -147,7 +147,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .gruende p { margin-top: .25rem; color: var(--text-leise); }
 @media (min-width: 40rem) { .gruende { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 62rem) { .warum-raster { grid-template-columns: 5fr 7fr; gap: 5rem; align-items: start; } }
-.feuer { position: absolute; inset: auto 0 0; z-index: -1; width: 100%; height: clamp(19rem, 38vw, 36rem); object-fit: cover; object-position: 50% 62%; -webkit-mask-image: linear-gradient(to top, transparent, #000 30%, #000 50%, transparent); mask-image: linear-gradient(to top, transparent, #000 30%, #000 50%, transparent); }
+.feuer { position: absolute; inset: auto 0 0; z-index: -1; overflow: hidden; height: clamp(19rem, 38vw, 36rem); -webkit-mask-image: linear-gradient(to top, transparent, #000 30%, #000 50%, transparent); mask-image: linear-gradient(to top, transparent, #000 30%, #000 50%, transparent); }
 
 /* Spezialitaeten */
 .spezialitaeten { padding-top: 0; }
@@ -374,3 +374,25 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 /* Ocakbasi-Zeile im Einstieg */
 .einstieg .ocakbasi { margin-top: 1rem; color: var(--accent2-color); font-size: 1.125rem; font-weight: 700; }
 @media (max-width: 47.99rem) { .einstieg .ocakbasi { margin-top: .75rem; font-size: 1rem; } }
+
+/* Lebendiges Feuer im Bereich Warum: nur transform und opacity, damit es auch am Handy fluessig laeuft */
+.feuer > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+.feuer > img { object-fit: cover; object-position: 50% 62%; }
+.feuer .funken { z-index: 1; }
+/* Flammen: Kopien des Fotos, nur im Flammenbereich sichtbar; 'lighten' zeigt nur, wo die Kopie heller ist, so bleibt alles scharf */
+.flamme { mix-blend-mode: lighten; opacity: .8; transform-origin: 50% 76%; -webkit-mask-image: linear-gradient(to top, transparent 24%, #000 32%, #000 52%, transparent 68%); mask-image: linear-gradient(to top, transparent 24%, #000 32%, #000 52%, transparent 68%); }
+.glutschein { mix-blend-mode: screen; opacity: .55; background: radial-gradient(ellipse 22% 16% at 28% 86%, rgb(255 96 24 / .7), transparent 70%), radial-gradient(ellipse 26% 18% at 68% 84%, rgb(255 120 30 / .65), transparent 70%), radial-gradient(ellipse 60% 14% at 50% 92%, rgb(255 70 10 / .5), transparent 75%); }
+@media (prefers-reduced-motion: no-preference) {
+  .feuer > img { animation: atmen 14s ease-in-out infinite alternate; }
+  .feuer > .flamme { animation: atmen 14s ease-in-out infinite alternate, zuengeln 2.6s ease-in-out infinite alternate; }
+  .glutschein { animation: flackern 4.3s steps(1, end) infinite; }
+  .feuer:not(.an) * { animation-play-state: paused; }
+}
+@keyframes atmen { to { scale: 1.035; translate: 0 -1%; } }
+@keyframes zuengeln {
+  0% { transform: scale(1, 1) skewX(0deg); }
+  30% { transform: scale(1, 1.025) skewX(-.5deg); }
+  65% { transform: scale(1, 1.01) skewX(.4deg); }
+  100% { transform: scale(1, 1.035) skewX(-.2deg); }
+}
+@keyframes flackern { 0% { opacity: .55; } 9% { opacity: .7; } 17% { opacity: .48; } 31% { opacity: .66; } 44% { opacity: .52; } 58% { opacity: .74; } 71% { opacity: .5; } 86% { opacity: .63; } }
