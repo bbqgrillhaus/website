@@ -59,10 +59,13 @@
   teile.forEach(function (t) { beobachter.observe(t); });
 })();
 
-// Funken über dem Grillfoto: laufen nur, solange sie zu sehen sind
-(function () {
-  var flaeche = document.querySelector('.funken');
-  if (!flaeche || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+// Funken über dem Grillfoto und über dem Glut-Video: laufen nur, solange sie zu sehen sind
+document.querySelectorAll('.funken').forEach(function (flaeche) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  // data-anzahl="handy,breit" legt fest, wie viele Funken fliegen
+  var anzahlen = (flaeche.dataset.anzahl || '18,48').split(',').map(Number);
+  // data-ausgluehen: ab welchem Anteil der Höhe die Funken verblassen (1 = von unten an)
+  var ausgluehen = +(flaeche.dataset.ausgluehen || 1);
   var ctx = flaeche.getContext('2d');
   var farben = ['#ff5722', '#ff9800', '#ffcc80'];
   var funken = [], breite, hoehe, letzte = 0, bild = 0;
@@ -83,7 +86,7 @@
     flaeche.width = breite * dpr;
     flaeche.height = hoehe * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    var anzahl = breite < 768 ? 18 : 48;
+    var anzahl = breite < 768 ? anzahlen[0] : anzahlen[1];
     while (funken.length < anzahl) funken.push(neu({}, true));
     funken.length = anzahl;
   }
@@ -96,7 +99,7 @@
       f.phase += dt * 2;
       f.x += Math.sin(f.phase) * 18 * dt;
       if (f.y < -10) neu(f);
-      var kraft = Math.min(1, Math.max(0, f.y / hoehe)) * (.65 + .35 * Math.sin(f.phase * 3));
+      var kraft = Math.min(1, Math.max(0, f.y / hoehe / ausgluehen)) * (.65 + .35 * Math.sin(f.phase * 3));
       ctx.fillStyle = f.farbe;
       ctx.globalAlpha = kraft * .06;
       ctx.beginPath(); ctx.arc(f.x, f.y, f.r * 4, 0, 6.29); ctx.fill();
@@ -113,7 +116,7 @@
     cancelAnimationFrame(bild);
     if (e[e.length - 1].isIntersecting) bild = requestAnimationFrame(zeichnen);
   }).observe(flaeche);
-})();
+});
 
 // Glut-Video im Bereich Warum: laedt und laeuft erst, wenn es in die Naehe des Bildschirms kommt
 (function () {

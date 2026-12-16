@@ -138,7 +138,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 @media (max-width: 30rem) { .knoepfe .knopf { width: 100%; } }
 
 /* Warum */
-.warum { position: relative; isolation: isolate; overflow: hidden; padding-bottom: calc(var(--abstand) + clamp(12rem, 24vw, 22rem)); }
+.warum { position: relative; isolation: isolate; overflow: hidden; background: var(--kohle); padding-bottom: calc(var(--abstand) + clamp(12rem, 24vw, 22rem)); }
 .warum-raster { display: grid; gap: 3rem; }
 .gruende { display: grid; gap: 2.5rem 3rem; }
 .gruende li { display: grid; grid-template-columns: 3rem 1fr; column-gap: 1rem; align-content: start; }
@@ -147,7 +147,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .gruende p { margin-top: .25rem; color: var(--text-leise); }
 @media (min-width: 40rem) { .gruende { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 62rem) { .warum-raster { grid-template-columns: 5fr 7fr; gap: 5rem; align-items: start; } }
-.feuer { position: absolute; inset: auto 0 0; z-index: -1; overflow: hidden; height: clamp(19rem, 38vw, 36rem); -webkit-mask-image: linear-gradient(to top, transparent, #000 30%, #000 50%, transparent); mask-image: linear-gradient(to top, transparent, #000 30%, #000 50%, transparent); }
+.feuer { position: absolute; inset: auto 0 0; z-index: -1; overflow: hidden; height: clamp(19rem, 38vw, 36rem); -webkit-mask-image: linear-gradient(to top, transparent, #000 25%, #000 45%, rgb(0 0 0 / .55) 62%, rgb(0 0 0 / .2) 80%, transparent); mask-image: linear-gradient(to top, transparent, #000 25%, #000 45%, rgb(0 0 0 / .55) 62%, rgb(0 0 0 / .2) 80%, transparent); }
 
 /* Spezialitaeten */
 .spezialitaeten { padding-top: 0; }
@@ -376,4 +376,6 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 @media (max-width: 47.99rem) { .einstieg .ocakbasi { margin-top: .75rem; font-size: 1rem; } }
 
 /* Glut-Video im Bereich Warum; das Foto ist Vorschaubild, bis das Video laeuft */
+/* screen: das Schwarz des Videos verschwindet im Seitenhintergrund, es bleibt keine Kante */
+.feuer { mix-blend-mode: screen; }
 .feuer video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 80%; }
