@@ -140,7 +140,7 @@
   function flug(el) {
     var breite = huelle.clientWidth, hoehe = huelle.clientHeight, fh = feuer.offsetHeight;
     // Im Video (1600 px breit) glühen die Funken 3 bis 12 px weit; umgerechnet auf die angezeigte Videobreite
-    var massstab = Math.max(breite, fh * 1600 / 868) * 1.04 / 1600;
+    var massstab = Math.max(breite, fh * 1920 / 1080) * 1.04 / 1600;
     var z = Math.random(), d = Math.max(2, 2 * (3 + z * z * 9) * massstab);
     var x = zufall(0, breite), y = hoehe - fh * zufall(.4, .7), weg = y + 20;
     var dauer = weg / zufall(45, 85) * 1000;
