@@ -112,7 +112,8 @@
   new IntersectionObserver(function (e) {
     cancelAnimationFrame(bild);
     if (e[e.length - 1].isIntersecting) bild = requestAnimationFrame(zeichnen);
-  }).observe(flaeche);
+    // der oberste Streifen liegt hinter der festen Kopfleiste: dort sieht man die Funken nicht, also nicht weiterzeichnen
+  }, { rootMargin: '-100px 0px 0px 0px' }).observe(flaeche);
 })();
 
 // Glut-Video im Bereich Warum: laedt und laeuft erst, wenn es in die Naehe des Bildschirms kommt
@@ -127,75 +128,43 @@
   }, { rootMargin: '200px 0px' }).observe(video);
 })();
 
-// Glutfunken über dem Glut-Video: kurze helle Striche, kommen aus dem Video, steigen im Zickzack auf und verglühen oben
+// Glutfunken über dem Glut-Video: kleine glühende Punkte wie im Video, steigen im Zickzack auf und verglühen oben.
+// Der Browser bewegt sie selbst (nur transform und opacity), es wird nichts neu gezeichnet: das Video bleibt flüssig.
 (function () {
-  var flaeche = document.querySelector('.glutstriche');
+  var huelle = document.querySelector('.glutfunken');
   var feuer = document.querySelector('.feuer');
-  if (!flaeche || !feuer || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var ctx = flaeche.getContext('2d');
-  var funken = [], breite, hoehe, start, ende, letzte = 0, bild = 0;
+  if (!huelle || !feuer || !huelle.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var laeufe = [], sichtbar = false;
+  function zufall(a, b) { return a + Math.random() * (b - a); }
 
-  function neu(f, verteilt) {
-    f.x = Math.random() * breite;
-    // Absprung im oberen Teil des Videos, wo dort die echten Funken fliegen
-    f.y = verteilt ? Math.random() * ende : start + Math.random() * (ende - start);
-    f.vy = 50 + Math.random() * 55;
-    f.vx = (Math.random() - .5) * 40;
-    f.wechsel = Math.random() * .3;
-    f.laenge = 3 + Math.random() * 6;
-    f.dicke = .7 + Math.random() * .9;
-    f.ein = verteilt ? 1 : 0;
-    f.flacker = 1;
-    return f;
+  function flug(el) {
+    var breite = huelle.clientWidth, hoehe = huelle.clientHeight, fh = feuer.offsetHeight;
+    // Im Video (1600 px breit) glühen die Funken 3 bis 12 px weit; umgerechnet auf die angezeigte Videobreite
+    var massstab = Math.max(breite, fh * 1600 / 868) * 1.04 / 1600;
+    var z = Math.random(), d = Math.max(2, 2 * (3 + z * z * 9) * massstab);
+    var x = zufall(0, breite), y = hoehe - fh * zufall(.4, .7), weg = y + 20;
+    var dauer = weg / zufall(45, 85) * 1000;
+    var bilder = [], seite = 0, richtung = Math.random() < .5 ? -1 : 1;
+    for (var i = 0; i <= 7; i++) {
+      var hoch = y - weg * i / 7;
+      if (i) { seite += richtung * zufall(6, 22) * Math.max(massstab, .5); richtung = -richtung; }
+      bilder.push({
+        transform: 'translate(' + (x + seite).toFixed(1) + 'px,' + hoch.toFixed(1) + 'px)',
+        // aus dem Video einblenden, leicht flackern, in der oberen Hälfte verglühen
+        opacity: i ? Math.min(1, Math.max(0, hoch / (hoehe * .55))) * zufall(.6, 1) : 0
+      });
+    }
+    el.style.width = el.style.height = d.toFixed(1) + 'px';
+    el.style.margin = (-d / 2).toFixed(1) + 'px 0 0 ' + (-d / 2).toFixed(1) + 'px';
+    // jede Bahn wiederholt sich endlos: kein Neustart, also keine Stil-Neuberechnung im laufenden Betrieb
+    var lauf = el.animate(bilder, { duration: dauer, delay: -zufall(0, dauer), iterations: Infinity });
+    if (!sichtbar) lauf.pause();
+    laeufe.push(lauf);
   }
-  function groesse() {
-    breite = flaeche.clientWidth;
-    hoehe = flaeche.clientHeight;
-    // grosse Flaeche am Computer: einfache Pixeldichte genuegt fuer die feinen Striche und spart Rechenzeit
-    var dpr = Math.min(devicePixelRatio || 1, breite < 768 ? 1.5 : 1);
-    flaeche.width = breite * dpr;
-    flaeche.height = hoehe * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.lineCap = 'round';
-    start = hoehe - feuer.offsetHeight * .7;
-    ende = hoehe - feuer.offsetHeight * .35;
-    var anzahl = breite < 768 ? 16 : 36;
-    while (funken.length < anzahl) funken.push(neu({}, true));
-    funken.length = anzahl;
-  }
-  function strich(f, farbe, dicke, alpha) {
-    var s = f.laenge / Math.hypot(f.vx, f.vy);
-    ctx.strokeStyle = farbe;
-    ctx.lineWidth = dicke;
-    ctx.globalAlpha = alpha;
-    ctx.beginPath(); ctx.moveTo(f.x, f.y); ctx.lineTo(f.x - f.vx * s, f.y + f.vy * s); ctx.stroke();
-  }
-  function zeichnen(t) {
-    var dt = Math.min((t - letzte) / 1000, .05);
-    letzte = t;
-    ctx.clearRect(0, 0, breite, hoehe);
-    funken.forEach(function (f) {
-      f.wechsel -= dt;
-      if (f.wechsel < 0) {
-        // Zickzack: die Seitwärtsbewegung kippt in unregelmäßigen Abständen
-        f.vx = (f.vx > 0 ? -1 : 1) * (10 + Math.random() * 35);
-        f.wechsel = .15 + Math.random() * .35;
-      }
-      f.x += f.vx * dt;
-      f.y -= f.vy * dt;
-      if (f.y < -10) neu(f);
-      f.ein = Math.min(1, f.ein + dt * 2.5);
-      f.flacker += (.45 + Math.random() * .55 - f.flacker) * Math.min(1, dt * 14);
-      var kraft = f.ein * f.flacker * Math.min(1, Math.max(0, f.y / (hoehe * .55)));
-      strich(f, '#e8a040', f.dicke * 3.2, kraft * .22);
-      strich(f, '#ffdc96', f.dicke, kraft);
-    });
-    bild = requestAnimationFrame(zeichnen);
-  }
-  groesse();
-  new ResizeObserver(groesse).observe(flaeche);
+  var anzahl = huelle.clientWidth < 768 ? 16 : 36;
+  for (var n = 0; n < anzahl; n++) flug(huelle.appendChild(document.createElement('i')));
   new IntersectionObserver(function (e) {
-    cancelAnimationFrame(bild);
-    if (e[e.length - 1].isIntersecting) bild = requestAnimationFrame(zeichnen);
-  }).observe(flaeche);
+    sichtbar = e[e.length - 1].isIntersecting;
+    laeufe.forEach(function (l) { sichtbar ? l.play() : l.pause(); });
+  }).observe(huelle);
 })();
