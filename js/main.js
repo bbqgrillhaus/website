@@ -59,11 +59,10 @@
   teile.forEach(function (t) { beobachter.observe(t); });
 })();
 
-// Funken über den Grillfotos: laufen nur, solange sie zu sehen sind
-document.querySelectorAll('.funken').forEach(function (flaeche) {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  // data-anzahl="handy,breit" legt fest, wie viele Funken fliegen
-  var anzahlen = (flaeche.dataset.anzahl || '18,48').split(',').map(Number);
+// Funken über dem Grillfoto: laufen nur, solange sie zu sehen sind
+(function () {
+  var flaeche = document.querySelector('.funken');
+  if (!flaeche || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var ctx = flaeche.getContext('2d');
   var farben = ['#ff5722', '#ff9800', '#ffcc80'];
   var funken = [], breite, hoehe, letzte = 0, bild = 0;
@@ -84,7 +83,7 @@ document.querySelectorAll('.funken').forEach(function (flaeche) {
     flaeche.width = breite * dpr;
     flaeche.height = hoehe * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    var anzahl = breite < 768 ? anzahlen[0] : anzahlen[1];
+    var anzahl = breite < 768 ? 18 : 48;
     while (funken.length < anzahl) funken.push(neu({}, true));
     funken.length = anzahl;
   }
@@ -111,10 +110,19 @@ document.querySelectorAll('.funken').forEach(function (flaeche) {
   groesse();
   new ResizeObserver(groesse).observe(flaeche);
   new IntersectionObserver(function (e) {
-    var sichtbar = e[e.length - 1].isIntersecting;
     cancelAnimationFrame(bild);
-    if (sichtbar) bild = requestAnimationFrame(zeichnen);
-    // Flammen und Glut im Bereich Warum nur bewegen, solange sie zu sehen sind
-    if (flaeche.parentNode.classList.contains('feuer')) flaeche.parentNode.classList.toggle('an', sichtbar);
+    if (e[e.length - 1].isIntersecting) bild = requestAnimationFrame(zeichnen);
   }).observe(flaeche);
-});
+})();
+
+// Glut-Video im Bereich Warum: laedt und laeuft erst, wenn es in die Naehe des Bildschirms kommt
+(function () {
+  var video = document.querySelector('.feuer video');
+  if (!video || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  new IntersectionObserver(function (e) {
+    if (e[e.length - 1].isIntersecting) {
+      var start = video.play();
+      if (start) start.catch(function () { /* z. B. iPhone im Stromsparmodus: das Foto bleibt stehen */ });
+    } else video.pause();
+  }, { rootMargin: '200px 0px' }).observe(video);
+})();
