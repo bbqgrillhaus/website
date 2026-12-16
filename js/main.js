@@ -80,7 +80,7 @@ document.querySelectorAll('.funken').forEach(function (flaeche) {
     return f;
   }
   function groesse() {
-    var dpr = Math.min(devicePixelRatio || 1, 1.5);
+    var dpr = Math.min(devicePixelRatio || 1, +(flaeche.dataset.dpr || 1.5));
     breite = flaeche.clientWidth;
     hoehe = flaeche.clientHeight;
     flaeche.width = breite * dpr;
