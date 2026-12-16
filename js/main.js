@@ -69,9 +69,24 @@ document.querySelectorAll('.funken').forEach(function (flaeche) {
   var ctx = flaeche.getContext('2d');
   var farben = ['#ff5722', '#ff9800', '#ffcc80'];
   var funken = [], breite, hoehe, letzte = 0, bild = 0;
+  // data-glut: Funken springen vom Grill auf, werden von der Luft gebremst, leuchten teils auf und verglühen langsam
+  var glut = 'glut' in flaeche.dataset, grill = flaeche.parentNode.querySelector('.feuer'), grillOben = 0, grillUnten = 0;
+  var hitze = ['#fff1c4', '#ffc35a', '#ff8a1f', '#d9400f'];
 
   function neu(f, start) {
     f.x = Math.random() * breite;
+    if (glut) {
+      var z = Math.random();
+      f.r = .6 + z * z * z * 3.2;
+      f.tempo = (80 + Math.random() * Math.random() * 420) * (start ? .4 : 1);
+      f.y = start ? Math.random() * grillUnten : grillUnten - Math.random() * (grillUnten - grillOben);
+      f.dauer = 2 + Math.random() * 4;
+      f.alter = start ? Math.random() * f.dauer : 0;
+      f.blitz = Math.random() < .25 ? Math.random() * f.dauer * .6 : -9;
+      f.wind = (Math.random() - .5) * 30;
+      f.phase = Math.random() * 6.28;
+      return f;
+    }
     f.y = start ? Math.random() * hoehe : hoehe + 10;
     f.r = .6 + Math.random() * 1.8;
     f.tempo = 35 + Math.random() * 75;
@@ -86,6 +101,11 @@ document.querySelectorAll('.funken').forEach(function (flaeche) {
     flaeche.width = breite * dpr;
     flaeche.height = hoehe * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (grill) {
+      // Absprungzone: Glutbett im unteren Teil des Videos
+      grillUnten = hoehe - grill.offsetHeight * .12;
+      grillOben = hoehe - grill.offsetHeight * .4;
+    }
     var anzahl = breite < 768 ? anzahlen[0] : anzahlen[1];
     while (funken.length < anzahl) funken.push(neu({}, true));
     funken.length = anzahl;
@@ -95,18 +115,33 @@ document.querySelectorAll('.funken').forEach(function (flaeche) {
     letzte = t;
     ctx.clearRect(0, 0, breite, hoehe);
     funken.forEach(function (f) {
-      f.y -= f.tempo * dt;
-      f.phase += dt * 2;
-      f.x += Math.sin(f.phase) * 18 * dt;
-      if (f.y < -10) neu(f);
-      var kraft = Math.min(1, Math.max(0, f.y / hoehe / ausgluehen)) * (.65 + .35 * Math.sin(f.phase * 3));
-      ctx.fillStyle = f.farbe;
+      var kraft, r = f.r;
+      if (glut) {
+        f.alter += dt;
+        if (f.alter > f.dauer || f.y < -10) return neu(f);
+        f.tempo *= 1 - .6 * dt;
+        f.y -= (f.tempo + 28) * dt;
+        f.phase += dt * 2.4;
+        f.x += (Math.sin(f.phase) * 22 + f.wind) * dt;
+        var rest = 1 - f.alter / f.dauer;
+        var aufleuchten = Math.max(0, 1 - Math.abs(f.alter - f.blitz) / .18);
+        kraft = Math.min(1, Math.pow(rest, .7) * (.75 + .25 * Math.sin(f.phase * 4)) + aufleuchten);
+        r *= 1 + aufleuchten * .8;
+        ctx.fillStyle = aufleuchten > .3 ? hitze[0] : hitze[Math.min(3, Math.floor((1 - rest) * 4))];
+      } else {
+        f.y -= f.tempo * dt;
+        f.phase += dt * 2;
+        f.x += Math.sin(f.phase) * 18 * dt;
+        if (f.y < -10) neu(f);
+        kraft = Math.min(1, Math.max(0, f.y / hoehe / ausgluehen)) * (.65 + .35 * Math.sin(f.phase * 3));
+        ctx.fillStyle = f.farbe;
+      }
       ctx.globalAlpha = kraft * .06;
-      ctx.beginPath(); ctx.arc(f.x, f.y, f.r * 4, 0, 6.29); ctx.fill();
+      ctx.beginPath(); ctx.arc(f.x, f.y, r * 4, 0, 6.29); ctx.fill();
       ctx.globalAlpha = kraft * .2;
-      ctx.beginPath(); ctx.arc(f.x, f.y, f.r * 2, 0, 6.29); ctx.fill();
+      ctx.beginPath(); ctx.arc(f.x, f.y, r * 2, 0, 6.29); ctx.fill();
       ctx.globalAlpha = kraft;
-      ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.29); ctx.fill();
+      ctx.beginPath(); ctx.arc(f.x, f.y, r, 0, 6.29); ctx.fill();
     });
     bild = requestAnimationFrame(zeichnen);
   }
